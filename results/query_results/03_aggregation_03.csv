@@ -1,0 +1,4 @@
+﻿status,loan_count,total_principal
+active,20,5770000.0
+overdue,6,1965000.0
+paid,4,1310000.0

@@ -1,0 +1,7 @@
+﻿loan_id,first_name,last_name,principal,due_date,days_overdue
+5,Client05,Surname05,165000,2026-06-30,141
+10,Client10,Surname10,230000,2026-06-30,141
+15,Client15,Surname15,295000,2026-06-30,141
+20,Client20,Surname20,360000,2026-06-30,141
+25,Client25,Surname25,425000,2026-06-30,141
+30,Client30,Surname30,490000,2026-06-30,141
