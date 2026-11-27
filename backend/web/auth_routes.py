@@ -16,7 +16,7 @@ from backend.services.auth import authenticate_user
 router = APIRouter()
 
 ROOT = Path(__file__).resolve().parents[2]
-templates = Jinja2Templates(directory=str(ROOT / "web/templates"))
+templates = Jinja2Templates(directory=str(ROOT / "backend/templates"))
 
 attempts = {}
 attempts_lock = Lock()

@@ -32,7 +32,7 @@ app.add_middleware(
 
 app.mount(
     "/static",
-    StaticFiles(directory=str(ROOT / "web/static")),
+    StaticFiles(directory=str(ROOT / "backend/static")),
     name="static"
 )
 

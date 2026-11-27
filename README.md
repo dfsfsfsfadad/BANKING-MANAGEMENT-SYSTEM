@@ -1,41 +1,98 @@
-# CASE 06 — BankFlow v2 (Flask + SQLite)
+# BankFlow v3.0
 
-Учебный проект банковской системы. Сохранены **все 15 таблиц** исходной базы `banking_demo.sqlite`, SQL-файлы `database/`, `queries/`, `results/`, ERD, отчёт PDF и презентация.
+Banking Management System - CASE 06.
 
-## Windows / PowerShell
+Educational banking management system using FastAPI and PostgreSQL.
 
-```powershell
-cd "$HOME\banking-management-system-v2"
-python -m pip install -r requirements.txt
-python web/create_admin.py
-python web/app.py
-```
+## Technology Stack
 
-Создайте свой логин и пароль администратора (минимум 12 символов). Затем откройте **http://127.0.0.1:5000**. Важно: команда `cd` — пример, используйте реальный путь к распакованной папке.
+- Python 3.12
+- FastAPI
+- PostgreSQL
+- pgAdmin 4
+- SQLAlchemy
+- Jinja2
+- HTML / CSS / JavaScript
+- Chart.js
+- OpenPyXL
+- Swagger UI
 
-Дополнительный сотрудник с правами только на чтение:
+## Features
 
-```powershell
-python web/create_staff.py
-```
+- Administrator and staff authentication
+- Client management (CRUD)
+- Accounts and bank cards
+- Transactions and atomic demo transfers
+- Loans and deposits
+- Payments and branches
+- Financial analytics
+- Employee activity
+- Login history and security
+- Audit log
+- Stock market dashboard
+- Excel export
+- REST API
 
-## Возможности
+## Installation
 
-- Вход сотрудников с хешированием паролей; роли `admin` и `staff`.
-- `admin`: добавление, изменение, удаление клиентов (если нет связанных записей), учебные переводы.
-- `staff`: просмотр таблиц и аналитики.
-- Переводы: атомарная транзакция SQLite, проверка баланса, статуса и совпадения валюты, две записи истории и запись перевода.
-- Аналитика: статистика филиалов, кредитов, ежемесячных операций и переводов по валютам.
-- CSRF-защита форм, параметризованные SQL-запросы, ограничение попыток входа.
+1. Install Python 3.12, PostgreSQL and pgAdmin 4.
+2. Open the project folder in VS Code.
+3. Create a virtual environment:
 
-## Данные и ограничения
+   python -m venv .venv
 
-**Это только учебный прототип.** Не использовать с реальными клиентскими ИИН, платёжными данными и реальными деньгами. Исходная схема из 15 таблиц не меняется: аккаунты сотрудников хранятся отдельно в `staff_auth.sqlite` (создаётся при запуске). Демо-база `banking_demo.sqlite` изменяется при CRUD и переводах; перед тестами сделайте резервную копию. Для денежных расчётов в настоящем банке требуются целочисленные суммы в минимальных единицах, полноценный журнал аудита, миграции и независимая проверка безопасности.
+4. Activate it in PowerShell:
 
-## Остановка
+   .\.venv\Scripts\Activate.ps1
 
-В PowerShell нажмите `Ctrl+C`. Сервер слушает только `127.0.0.1:5000`, не предназначен для публикации в интернете.
+5. Install dependencies:
 
-## Структура
+   python -m pip install -r requirements.txt
 
-Сохранены папки `docs/`, `database/`, `queries/`, `results/`, `presentation/`, а также `run_queries.py` и исходные SQLite-файлы. Добавлены `web/` и `requirements.txt`.
+6. Create an empty PostgreSQL database named banking_db.
+7. Open pgAdmin Query Tool and execute the SQL files
+   from database/postgresql in numerical order (01-06).
+8. Copy .env.example to .env.
+9. Configure PostgreSQL credentials.
+10. Generate a random session secret:
+
+    python -c "import secrets; print(secrets.token_hex(32))"
+
+11. Put the generated value into SESSION_SECRET in .env.
+12. Create an administrator:
+
+    python -m backend.create_admin
+
+13. Run START_WINDOWS.bat or execute:
+
+    python -m uvicorn backend.main:app --port 8002
+
+## URLs
+
+- Website: http://127.0.0.1:8002
+- Swagger: http://127.0.0.1:8002/docs
+- Health: http://127.0.0.1:8002/health
+
+## Testing
+
+    python -m unittest discover -s tests -p test_fastapi.py -v
+
+## Project Structure
+
+- backend/ - FastAPI application
+- backend/services/ - Business logic
+- backend/routers/ - REST API
+- backend/web/ - Web routes
+- backend/templates/ - HTML templates
+- backend/static/ - Static resources
+- database/postgresql/ - PostgreSQL schema and demo data
+- tests/ - Automated tests
+- docs/ - Project documentation
+- presentation/ - Project presentation
+- legacy/ - Archived Flask and SQLite implementation
+
+## Disclaimer
+
+Educational project. Fictional data only.
+Not intended for production banking or real financial operations.
+Never commit the .env file.
