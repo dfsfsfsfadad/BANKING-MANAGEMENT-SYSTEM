@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block heading %}&#1041;&#1077;&#1079;&#1086;&#1087;&#1072;&#1089;&#1085;&#1086;&#1089;&#1090;&#1100; &#183; IP Tracker{% endblock %}
+{% block content %}
+
+<form method="get" action="{{ url_for('security') }}" class="panel">
+    <h2>&#1060;&#1080;&#1083;&#1100;&#1090;&#1088;&#1099; IP Tracker</h2>
+
+    <div class="cards">
+        <div>
+            <label>&#1055;&#1086;&#1083;&#1100;&#1079;&#1086;&#1074;&#1072;&#1090;&#1077;&#1083;&#1100;</label>
+            <input name="username" maxlength="80"
+                   value="{{ filters.username }}"
+                   placeholder="Username">
+        </div>
+
+        <div>
+            <label>IP</label>
+            <input name="ip" maxlength="100"
+                   value="{{ filters.ip }}"
+                   placeholder="127.0.0.1">
+        </div>
+
+        <div>
+            <label>&#1057;&#1090;&#1072;&#1090;&#1091;&#1089;</label>
+            <select name="status">
+                <option value="">All</option>
+                <option value="SUCCESS"
+                    {% if filters.status == 'SUCCESS' %}selected{% endif %}>
+                    SUCCESS
+                </option>
+                <option value="FAILED"
+                    {% if filters.status == 'FAILED' %}selected{% endif %}>
+                    FAILED
+                </option>
+            </select>
+        </div>
+
+        <div>
+            <label>&#1044;&#1072;&#1090;&#1072; &#1086;&#1090;</label>
+            <input type="date" name="date_from"
+                   value="{{ filters.date_from }}">
+        </div>
+
+        <div>
+            <label>&#1044;&#1072;&#1090;&#1072; &#1076;&#1086;</label>
+            <input type="date" name="date_to"
+                   value="{{ filters.date_to }}">
+        </div>
+    </div>
+
+    <div style="margin-top:16px">
+        <button type="submit" class="btn">
+            &#1055;&#1086;&#1080;&#1089;&#1082;
+        </button>
+        <a href="{{ url_for('security') }}" class="btn subtle">
+            &#1057;&#1073;&#1088;&#1086;&#1089;
+        </a>
+    </div>
+
+    <p style="margin-top:12px">
+        &#1053;&#1072;&#1081;&#1076;&#1077;&#1085;&#1086;:
+        {{ history|length }}
+        (max 500)
+    </p>
+</form>
+
+
+<div class="panel">
+    <h2>&#1058;&#1077;&#1082;&#1091;&#1097;&#1077;&#1077; &#1087;&#1086;&#1076;&#1082;&#1083;&#1102;&#1095;&#1077;&#1085;&#1080;&#1077;</h2>
+    <p><strong>&#1042;&#1072;&#1096; IP:</strong> {{ current_ip }}</p>
+    <p>&#1048;&#1089;&#1090;&#1086;&#1088;&#1080;&#1103; &#1074;&#1093;&#1086;&#1076;&#1086;&#1074; &#1074; BankFlow v2</p>
+</div>
+
+<div class="panel">
+    <h2>&#1055;&#1086;&#1089;&#1083;&#1077;&#1076;&#1085;&#1080;&#1077; 100 &#1074;&#1093;&#1086;&#1076;&#1086;&#1074;</h2>
+
+    <div class="scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>&#1044;&#1072;&#1090;&#1072; (UTC)</th>
+                    <th>&#1055;&#1086;&#1083;&#1100;&#1079;&#1086;&#1074;&#1072;&#1090;&#1077;&#1083;&#1100;</th>
+                    <th>IP</th>
+                    <th>&#1057;&#1090;&#1072;&#1090;&#1091;&#1089;</th>
+                    <th>&#1041;&#1088;&#1072;&#1091;&#1079;&#1077;&#1088;</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in history %}
+                <tr>
+                    <td>{{ item.created_at }}</td>
+                    <td>{{ item.username }}</td>
+                    <td>{{ item.ip_address }}</td>
+                    <td>
+                        {% if item.status == 'SUCCESS' %}
+                            <span style="color:#4ade80">SUCCESS</span>
+                        {% else %}
+                            <span style="color:#fb7185">{{ item.status }}</span>
+                        {% endif %}
+                    </td>
+                    <td style="max-width:340px;overflow-wrap:anywhere">
+                        {{ item.user_agent }}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5">
+                        &#1048;&#1089;&#1090;&#1086;&#1088;&#1080;&#1103; &#1087;&#1086;&#1082;&#1072; &#1087;&#1091;&#1089;&#1090;&#1072;.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

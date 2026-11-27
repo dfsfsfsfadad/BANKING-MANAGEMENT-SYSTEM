@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block heading %}&#1041;&#1080;&#1088;&#1078;&#1077;&#1074;&#1086;&#1081; &#1084;&#1086;&#1085;&#1080;&#1090;&#1086;&#1088;&#1080;&#1085;&#1075;{% endblock %}
+{% block content %}
+
+<style>
+.market-grid {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:14px;
+    margin:22px 0;
+}
+.market-card {
+    background:#1b2238;
+    border:1px solid #303a55;
+    border-radius:15px;
+    padding:20px;
+    cursor:pointer;
+    text-align:left;
+    color:#f8fafc;
+}
+.market-card:hover,.market-card.selected {
+    border-color:#60a5fa;
+}
+.market-card strong {
+    display:block;
+    font-size:23px;
+    margin:10px 0;
+}
+.market-card small {color:#94a3b8}
+.market-up {color:#4ade80}
+.market-down {color:#fb7185}
+.market-panel {
+    background:#1b2238;
+    border:1px solid #303a55;
+    border-radius:16px;
+    padding:24px;
+}
+.market-chart {height:340px;position:relative}
+.market-note {color:#94a3b8;font-size:13px;margin-top:15px}
+@media(max-width:1000px) {
+    .market-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:550px) {
+    .market-grid {grid-template-columns:1fr}
+}
+</style>
+
+<p class="intro">
+    &#1050;&#1086;&#1090;&#1080;&#1088;&#1086;&#1074;&#1082;&#1080; &#1072;&#1082;&#1094;&#1080;&#1081; &#1080; &#1080;&#1079;&#1084;&#1077;&#1085;&#1077;&#1085;&#1080;&#1077; &#1094;&#1077;&#1085;.
+    &#1053;&#1072;&#1078;&#1084;&#1080;&#1090;&#1077; &#1085;&#1072; &#1072;&#1082;&#1094;&#1080;&#1102;, &#1095;&#1090;&#1086;&#1073;&#1099; &#1091;&#1074;&#1080;&#1076;&#1077;&#1090;&#1100; &#1075;&#1088;&#1072;&#1092;&#1080;&#1082;.
+</p>
+
+<div class="market-grid" id="marketCards">
+{% for s in stocks %}
+<button type="button" class="market-card" data-index="{{ loop.index0 }}">
+    <span>{{ s.symbol }}</span>
+    {% if s.price is not none %}
+    <strong>{{ "%.2f"|format(s.price) }} {{ s.currency }}</strong>
+    <span class="{{ 'market-up' if s.change is not none and s.change >= 0 else 'market-down' }}">
+        {% if s.change is not none %}
+            {{ "%+.2f"|format(s.change) }}%
+        {% else %}
+            N/A
+        {% endif %}
+    </span>
+    {% else %}
+    <strong>N/A</strong>
+    <small>Data unavailable</small>
+    {% endif %}
+</button>
+{% endfor %}
+</div>
+
+<div class="market-panel">
+    <h2 id="stockTitle">Stock chart</h2>
+    <div class="market-chart"><canvas id="stockChart"></canvas></div>
+    <p class="market-note" id="stockUpdated"></p>
+</div>
+
+<p class="market-note">
+    Yahoo Finance chart data. Quotes may be delayed.
+    Daily closing-price chart for approximately one month.
+    Percentage change is based on the previous close reported by the source.
+    Data refreshes at most once every 120 seconds on a new page request.
+</p>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+<script>
+const stocks = {{ stocks | tojson }};
+const cards = document.querySelectorAll(".market-card");
+let chart = null;
+
+function showStock(index) {
+    const stock = stocks[index];
+    cards.forEach((card, i) =>
+        card.classList.toggle("selected", i === index)
+    );
+
+    document.getElementById("stockTitle").textContent =
+        stock.symbol + " - 1 month";
+
+    document.getElementById("stockUpdated").textContent =
+        stock.updated ? "Last market update: " + stock.updated
+                      : "Market update unavailable";
+
+    if (chart) {
+        chart.destroy();
+        chart = null;
+    }
+
+    if (!window.Chart || !stock.prices.length) {
+        document.getElementById("stockUpdated").textContent +=
+            " | Chart unavailable";
+        return;
+    }
+
+    chart = new Chart(document.getElementById("stockChart"), {
+        type: "line",
+        data: {
+            labels: stock.labels,
+            datasets: [{
+                label: stock.symbol + " (" + stock.currency + ")",
+                data: stock.prices,
+                borderColor: "#60a5fa",
+                backgroundColor: "rgba(96,165,250,.12)",
+                fill: true,
+                tension: .25,
+                pointRadius: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {legend: {display: false}},
+            scales: {
+                x: {ticks: {color: "#94a3b8"}},
+                y: {ticks: {color: "#94a3b8"}}
+            }
+        }
+    });
+}
+
+cards.forEach((card, i) =>
+    card.addEventListener("click", () => showStock(i))
+);
+if (stocks.length) showStock(0);
+</script>
+{% endblock %}

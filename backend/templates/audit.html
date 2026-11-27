@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block heading %}Журнал действий{% endblock %}
+{% block content %}
+
+<section class="audit-panel">
+    <div class="audit-top">
+        <div>
+            <h2>Audit Log</h2>
+            <p>История действий сотрудников BankFlow</p>
+        </div>
+        <div class="audit-count">{{ records|length }} / 300</div>
+    </div>
+
+    <form method="get" action="{{ url_for('audit_page') }}" class="audit-filters">
+        <label>Сотрудник
+            <input name="username" value="{{ filters.username }}" maxlength="80">
+        </label>
+        <label>Действие
+            <select name="action">
+                <option value="">Все действия</option>
+                {% for action in actions %}
+                <option value="{{ action }}" {% if filters.action == action %}selected{% endif %}>{{ action }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <button class="btn" type="submit">Найти</button>
+        <a class="btn subtle" href="{{ url_for('audit_page') }}">Сбросить</a>
+    </form>
+
+    <div class="audit-table-wrap">
+        <table class="audit-table">
+            <thead><tr>
+                <th>ID</th>
+                <th>Сотрудник</th>
+                <th>Действие</th>
+                <th>Тип объекта</th>
+                <th>ID объекта</th>
+                <th>Дата и время (??????)</th>
+            </tr></thead>
+            <tbody>
+            {% for row in records %}
+                <tr>
+                    <td>{{ row.id }}</td>
+                    <td><strong>{{ row.username }}</strong></td>
+                    <td><code>{{ row.action }}</code></td>
+                    <td>{{ row.entity_type }}</td>
+                    <td>{{ row.entity_id }}</td>
+                    <td>{{ row.local_time }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6" class="audit-empty">Записи не найдены</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<style>
+.audit-panel {
+    background: #ffffff;
+    color: #172033;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.08);
+}
+.audit-top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    margin-bottom:22px;
+}
+.audit-top h2 { margin:0 0 6px; color:#172033; }
+.audit-top p { margin:0; color:#64748b; }
+.audit-count { color:#172033; font-weight:700; }
+.audit-filters {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:end;
+    gap:14px;
+    margin-bottom:24px;
+}
+.audit-filters label {
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+    color:#334155;
+    font-size:13px;
+    font-weight:600;
+}
+.audit-filters input,
+.audit-filters select {
+    padding:11px 12px;
+    border:1px solid #cbd5e1;
+    border-radius:9px;
+    min-width:190px;
+    background:#fff;
+    color:#172033;
+}
+.audit-table-wrap { overflow-x:auto; }
+.audit-table {
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px;
+    color:#172033;
+}
+.audit-table th,
+.audit-table td {
+    padding:13px 12px;
+    text-align:left;
+    border-bottom:1px solid #e2e8f0;
+    white-space:nowrap;
+    color:#172033;
+}
+.audit-table th {
+    font-size:12px;
+    color:#475569;
+    font-weight:700;
+}
+.audit-table tbody tr:nth-child(even) {
+    background:#f8fafc;
+}
+.audit-table tbody tr:hover {
+    background:#eaf1ff;
+}
+.audit-table strong { color:#0f172a; }
+.audit-table code {
+    color:#1d4ed8;
+    font-weight:600;
+    font-size:12px;
+}
+.audit-empty {
+    text-align:center !important;
+    padding:35px !important;
+    color:#64748b !important;
+}
+</style>
+{% endblock %}
