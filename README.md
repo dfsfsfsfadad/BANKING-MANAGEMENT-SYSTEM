@@ -1,107 +1,79 @@
-﻿# BankFlow v4.0
+# Banking Management System
 
-Banking Management System - CASE 06
+**CASE 06 | PostgreSQL | pgAdmin 4 | SQL**
 
-## Project overview
+Учебная реляционная база данных банка. Без сайта, API и бэкенда.
 
-Educational banking management system built with FastAPI and PostgreSQL.
-
-## Database statistics
-
-| Component | Quantity |
+## Показатели
+| Показатель | Значение |
 |---|---:|
-| PostgreSQL tables | 30 |
-| Demo records | 5554 |
-| Analytical views | 5 |
-| Additional functions | 4 |
-| Additional triggers | 2 |
-| Bank branches | 4 |
-| Extended API endpoints | 6 |
+| Таблицы | 30 |
+| Синтетические записи | 12 477 |
+| Внешние ключи | 39 |
+| Дополнительные индексы | 43 |
+| Практические SELECT-запросы | 50 |
 
-## Technology stack
+## Структура проекта
+```text
+banking-management-system/
+├── README.md
+├── docs/
+│   ├── project_brief.md
+│   ├── database_documentation.md
+│   ├── erd.png
+│   └── final_report.pdf
+├── database/
+│   ├── 01_create_tables.sql
+│   ├── 02_insert_data.sql
+│   └── 03_constraints.sql
+├── queries/
+│   ├── 01_basic_queries.sql
+│   ├── 02_filtering.sql
+│   ├── 03_aggregation.sql
+│   ├── 04_joins.sql
+│   ├── 05_case_update_delete.sql
+│   └── 06_business_analysis.sql
+├── results/
+│   ├── query_results/
+│   └── analysis_summary.md
+└── presentation/
+    └── final_presentation.pdf
+```
 
-- Python
-- FastAPI
-- PostgreSQL
-- pgAdmin 4
-- SQLAlchemy
-- Jinja2
-- HTML / CSS / JavaScript
-- Swagger UI
+## Установка и запуск
+1. Полностью распакуйте ZIP в обычную папку Windows (не открывайте SQL непосредственно внутри архива).
+2. Откройте pgAdmin 4, подключитесь к PostgreSQL. Правой кнопкой по Databases → Create → Database. Создайте **новую пустую** базу `banking_sql_demo`. Не используйте старую рабочую базу.
+3. Выберите `banking_sql_demo` → Query Tool → Open File (Ctrl+O). Откройте `database/01_create_tables.sql`, выполните весь файл F5.
+4. В той же базе откройте и выполните `database/02_insert_data.sql`, затем `database/03_constraints.sql`.
+5. Обновите дерево Schemas → public → Tables (правой кнопкой → Refresh). Проверьте число таблиц:
+```sql
+SELECT COUNT(*) AS table_count
+FROM information_schema.tables
+WHERE table_schema = 'public' AND table_type = 'BASE TABLE';
+```
+Ожидается 30 таблиц. 50 — число задач, а не таблиц.
+6. Откройте любой файл из `queries/`, выделите один SELECT и нажмите F5. Скрипты создания и заполнения выполняйте один раз в пустой базе. Практические задачи можно повторять.
 
-## Features
+## Разделы задач
+| Файл | Задач |
+|---|---:|
+| 01_basic_queries.sql | 8 |
+| 02_filtering.sql | 8 |
+| 03_aggregation.sql | 8 |
+| 04_joins.sql | 8 |
+| 05_case_update_delete.sql | 8 |
+| 06_business_analysis.sql | 10 |
 
-- Client management
-- Bank accounts and cards
-- Transactions and transfers
-- Loans and deposits
-- Employees and branches
-- ATM operations
-- Scheduled payments
-- Card limits
-- Loan applications
-- Customer notifications
-- Support tickets
-- Currency exchange history
-- Financial analytics
-- Authentication and audit logs
-- Excel export
+Имя пятого файла соответствует образцу структуры, но по требованию все 50 практических задач являются SELECT-запросами. UPDATE и DELETE не используются. Разбор каждого запроса — в SQL-комментариях и [документации](docs/database_documentation.md).
 
-## Database architecture
+## Материалы
+- [Описание проекта](docs/project_brief.md)
+- [Описание таблиц и подготовка к защите](docs/database_documentation.md)
+- [Отчёт](docs/final_report.pdf)
+- [Результаты](results/analysis_summary.md)
+- [Презентация](presentation/final_presentation.pdf)
 
-[ER Diagram](docs/erd_v4.md)
+![ERD](docs/erd.png)
 
-## Installation
-
-1. Install Python, PostgreSQL and pgAdmin 4.
-2. Open the project folder in PowerShell.
-3. Create a virtual environment.
-
-       python -m venv .venv
-
-4. Activate the virtual environment.
-
-       .\.venv\Scripts\Activate.ps1
-
-5. Install dependencies.
-
-       python -m pip install -r requirements.txt
-
-6. Create an empty PostgreSQL database named banking_db.
-7. Copy .env.example to .env.
-8. Configure database credentials and SESSION_SECRET.
-9. Initialize the empty database.
-
-       python -m scripts.setup_database --fresh
-
-10. Create an administrator.
-
-        python -m backend.create_admin
-
-11. Start the server.
-
-        python -m uvicorn backend.main:app --host 127.0.0.1 --port 8001
-
-## Application URLs
-
-- Website: http://127.0.0.1:8001
-- Extended dashboard: http://127.0.0.1:8001/extended
-- Swagger: http://127.0.0.1:8001/docs
-- Health: http://127.0.0.1:8001/health
-
-## Extended API
-
-Administrator authentication required.
-
-- GET /api/v4/overview
-- GET /api/v4/branches
-- GET /api/v4/atms
-- GET /api/v4/loans
-- GET /api/v4/support
-- GET /api/v4/employees
-
-## Disclaimer
-
-Educational project. Synthetic demonstration data only.
-Not intended for production banking.
-Never commit .env or real credentials.
+## Проверка и ограничения
+Самостоятельная учебная версия с 30 таблицами BankFlow и синтетическими данными, без старого веб-приложения. SQL-скрипты подготовлены для PostgreSQL; схема, внешние ключи и 50 запросов проверены на совместимой SQLite-схеме с адаптацией ILIKE и DATE_TRUNC. CSV — предварительные результаты, не экспорт pgAdmin. PostgreSQL необходимо проверить локально. Синтетические остатки не сверены с движением средств и не являются реальными банковскими показателями.

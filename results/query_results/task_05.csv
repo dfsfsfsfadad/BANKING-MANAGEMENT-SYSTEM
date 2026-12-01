@@ -1,0 +1,6 @@
+﻿name,direction
+Deposit,IN
+Payment,OUT
+Refund,IN
+Transfer,BOTH
+Withdrawal,OUT
