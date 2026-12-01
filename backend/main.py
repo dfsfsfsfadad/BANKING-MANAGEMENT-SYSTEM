@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 app = FastAPI(
     title="BankFlow API",
     description="Banking Management System REST API",
-    version="3.0.0"
+    version="4.0.0"
 )
 
 app.add_middleware(
@@ -67,3 +67,7 @@ app.include_router(extra_router)
 
 from backend.web.operations_routes import router as operations_router
 app.include_router(operations_router)
+
+
+from backend.routers import extended
+app.include_router(extended.router)

@@ -32,12 +32,12 @@ if errorlevel 1 goto error
 echo.
 echo ========================================
 echo BankFlow - Banking Management System
-echo Website: http://127.0.0.1:8002
-echo Swagger: http://127.0.0.1:8002/docs
+echo Website: http://127.0.0.1:8001
+echo Swagger: http://127.0.0.1:8001/docs
 echo ========================================
 echo.
 
-python -m uvicorn backend.main:app --host 127.0.0.1 --port 8002
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8001
 
 if errorlevel 1 goto error
 exit /b 0

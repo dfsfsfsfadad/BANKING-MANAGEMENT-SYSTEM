@@ -1,107 +1,107 @@
-# BankFlow v3.0
+﻿# BankFlow v4.0
 
-Banking Management System - CASE 06.
+Banking Management System - CASE 06
 
-Educational banking management system using FastAPI and PostgreSQL.
+## Project overview
 
-## Technology Stack
+Educational banking management system built with FastAPI and PostgreSQL.
 
-- Python 3.12
+## Database statistics
+
+| Component | Quantity |
+|---|---:|
+| PostgreSQL tables | 30 |
+| Demo records | 5554 |
+| Analytical views | 5 |
+| Additional functions | 4 |
+| Additional triggers | 2 |
+| Bank branches | 4 |
+| Extended API endpoints | 6 |
+
+## Technology stack
+
+- Python
 - FastAPI
 - PostgreSQL
 - pgAdmin 4
 - SQLAlchemy
 - Jinja2
 - HTML / CSS / JavaScript
-- Chart.js
-- OpenPyXL
 - Swagger UI
 
 ## Features
 
-- Administrator and staff authentication
-- Client management (CRUD)
-- Accounts and bank cards
-- Transactions and atomic demo transfers
+- Client management
+- Bank accounts and cards
+- Transactions and transfers
 - Loans and deposits
-- Payments and branches
+- Employees and branches
+- ATM operations
+- Scheduled payments
+- Card limits
+- Loan applications
+- Customer notifications
+- Support tickets
+- Currency exchange history
 - Financial analytics
-- Employee activity
-- Login history and security
-- Audit log
-- Stock market dashboard
+- Authentication and audit logs
 - Excel export
-- REST API
 
-## Expanded PostgreSQL database (v3.1)
+## Database architecture
 
-Optional additional banking modules (12 related tables, indices and fictional demo records):
-
-- `database/postgresql/07_expanded_schema.sql`
-- `database/postgresql/08_expanded_demo_data.sql`
-
-For an existing database, run **07 then 08** through pgAdmin Query Tool without re-running 01-06. See [extended database documentation](docs/expanded_database_v31.md). These tables are available in PostgreSQL/pgAdmin; new UI/API endpoints are not yet implemented.
+[ER Diagram](docs/erd_v4.md)
 
 ## Installation
 
-1. Install Python 3.12, PostgreSQL and pgAdmin 4.
-2. Open the project folder in VS Code.
-3. Create a virtual environment:
+1. Install Python, PostgreSQL and pgAdmin 4.
+2. Open the project folder in PowerShell.
+3. Create a virtual environment.
 
-   python -m venv .venv
+       python -m venv .venv
 
-4. Activate it in PowerShell:
+4. Activate the virtual environment.
 
-   .\.venv\Scripts\Activate.ps1
+       .\.venv\Scripts\Activate.ps1
 
-5. Install dependencies:
+5. Install dependencies.
 
-   python -m pip install -r requirements.txt
+       python -m pip install -r requirements.txt
 
 6. Create an empty PostgreSQL database named banking_db.
-7. Open pgAdmin Query Tool and execute the SQL files
-   from database/postgresql in numerical order (01-06).
-8. Copy .env.example to .env.
-9. Configure PostgreSQL credentials.
-10. Generate a random session secret:
+7. Copy .env.example to .env.
+8. Configure database credentials and SESSION_SECRET.
+9. Initialize the empty database.
 
-    python -c "import secrets; print(secrets.token_hex(32))"
+       python -m scripts.setup_database --fresh
 
-11. Put the generated value into SESSION_SECRET in .env.
-12. Create an administrator:
+10. Create an administrator.
 
-    python -m backend.create_admin
+        python -m backend.create_admin
 
-13. Run START_WINDOWS.bat or execute:
+11. Start the server.
 
-    python -m uvicorn backend.main:app --port 8002
+        python -m uvicorn backend.main:app --host 127.0.0.1 --port 8001
 
-## URLs
+## Application URLs
 
-- Website: http://127.0.0.1:8002
-- Swagger: http://127.0.0.1:8002/docs
-- Health: http://127.0.0.1:8002/health
+- Website: http://127.0.0.1:8001
+- Extended dashboard: http://127.0.0.1:8001/extended
+- Swagger: http://127.0.0.1:8001/docs
+- Health: http://127.0.0.1:8001/health
 
-## Testing
+## Extended API
 
-    python -m unittest discover -s tests -p test_fastapi.py -v
+Administrator authentication required.
 
-## Project Structure
-
-- backend/ - FastAPI application
-- backend/services/ - Business logic
-- backend/routers/ - REST API
-- backend/web/ - Web routes
-- backend/templates/ - HTML templates
-- backend/static/ - Static resources
-- database/postgresql/ - PostgreSQL schema and demo data
-- tests/ - Automated tests
-- docs/ - Project documentation
-- presentation/ - Project presentation
-- legacy/ - Archived Flask and SQLite implementation
+- GET /api/v4/overview
+- GET /api/v4/branches
+- GET /api/v4/atms
+- GET /api/v4/loans
+- GET /api/v4/support
+- GET /api/v4/employees
 
 ## Disclaimer
 
-Educational project. Fictional data only.
-Not intended for production banking or real financial operations.
-Never commit the .env file.
+Educational project. Synthetic demonstration data only.
+Not intended for production banking.
+Never commit .env or real credentials.
