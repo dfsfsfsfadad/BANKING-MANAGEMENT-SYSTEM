@@ -33,6 +33,15 @@ Educational banking management system using FastAPI and PostgreSQL.
 - Excel export
 - REST API
 
+## Expanded PostgreSQL database (v3.1)
+
+Optional additional banking modules (12 related tables, indices and fictional demo records):
+
+- `database/postgresql/07_expanded_schema.sql`
+- `database/postgresql/08_expanded_demo_data.sql`
+
+For an existing database, run **07 then 08** through pgAdmin Query Tool without re-running 01-06. See [extended database documentation](docs/expanded_database_v31.md). These tables are available in PostgreSQL/pgAdmin; new UI/API endpoints are not yet implemented.
+
 ## Installation
 
 1. Install Python 3.12, PostgreSQL and pgAdmin 4.
